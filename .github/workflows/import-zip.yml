@@ -16,12 +16,14 @@ jobs:
           test -n "$archive"
           mkdir -p /tmp/onex-import
           unzip -q "$archive" -d /tmp/onex-import
-          project_dir="$(find /tmp/onex-import -mindepth 1 -maxdepth 3 -type f -name build.gradle -printf '%h\n' | head -n 1)"
+          project_dir="$(find /tmp/onex-import -mindepth 1 -maxdepth 4 -type f -name build.gradle -printf '%h\n' | head -n 1)"
           test -n "$project_dir"
           cp -a "$project_dir/." .
           rm -f ./*.zip
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
           git add -A
+          git reset -q -- .github/workflows
+          git diff --cached --quiet && echo "No source changes to import" && exit 0
           git commit -m "Import ONEX CLIENT Fabric source"
           git push
