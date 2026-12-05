@@ -9,13 +9,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Extract project archive
+        shell: bash
         run: |
-          test -f onex-client-source.zip
+          set -euo pipefail
+          archive="$(find . -maxdepth 1 -type f -iname '*.zip' -print -quit)"
+          test -n "$archive"
           mkdir -p /tmp/onex-import
-          unzip -q onex-client-source.zip -d /tmp/onex-import
-          test -d /tmp/onex-import/onex-client
-          cp -a /tmp/onex-import/onex-client/. .
-          rm -f onex-client-source.zip
+          unzip -q "$archive" -d /tmp/onex-import
+          project_dir="$(find /tmp/onex-import -mindepth 1 -maxdepth 3 -type f -name build.gradle -printf '%h\n' | head -n 1)"
+          test -n "$project_dir"
+          cp -a "$project_dir/." .
+          rm -f ./*.zip
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
           git add -A
