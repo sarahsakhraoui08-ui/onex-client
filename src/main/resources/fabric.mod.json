@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "onexclient",
+  "version": "${version}",
+  "name": "ONEX CLIENT",
+  "description": "HUD, training statistics and interface client for PvP practice.",
+  "authors": ["ONEX"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/onexclient/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.onex.client.OnexClient"] },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
