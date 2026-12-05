@@ -6,7 +6,7 @@ Fabric client mod for Minecraft Java 1.21.11.
 
 | Part | State |
 |---|---|
-| Core (modules, game mode profiles, statistics, config, HUD editor and ClickGUI logic) | Compiled and tested |
+| Core (modules, game mode profiles, statistics, config, HUD editor and ClickGUI logic) | Unit-tested separately; Minecraft integration build pending |
 | Minecraft adapter (`src/main/java/dev/onex/client`: OnexClient, McCanvas, GameReader, GameEffects, two screens) | **Never compiled**. Written for Yarn 1.21.11+build.4 |
 | JAR | **Not built yet** |
 | In game | **Not tested** |
