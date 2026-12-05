@@ -1,6 +1,9 @@
 name: Import ONEX CLIENT ZIP
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-zip.yml'
 permissions:
   contents: write
 jobs:
