@@ -1,0 +1,23 @@
+name: Import ONEX CLIENT ZIP
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract project archive
+        run: |
+          test -f onex-client-source.zip
+          mkdir -p /tmp/onex-import
+          unzip -q onex-client-source.zip -d /tmp/onex-import
+          test -d /tmp/onex-import/onex-client
+          cp -a /tmp/onex-import/onex-client/. .
+          rm -f onex-client-source.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add -A
+          git commit -m "Import ONEX CLIENT Fabric source"
+          git push
